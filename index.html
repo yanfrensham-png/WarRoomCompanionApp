@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>War Room Personal Command Console</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar noPrint">
+  <div>
+    <h1>War Room Personal Command Console</h1>
+    <p>Private companion for orders, reveal checking, and map reference using your own board-game assets.</p>
+  </div>
+  <div class="actions">
+    <button id="saveBtn">Save</button><button id="loadBtn">Load</button>
+    <button id="exportBtn">Export game</button><label class="fileLabel">Import game<input id="importJson" type="file" accept="application/json"></label>
+    <button id="printBtn">Print / PDF</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="side noPrint">
+    <h2>Game</h2>
+    <label>Game name<input id="gameName" placeholder="War Room campaign"></label>
+    <label>Round<input id="round" type="number" min="1" value="1"></label>
+    <label>Player<input id="player" placeholder="Your name"></label>
+    <label>Nation<select id="nation"></select></label>
+    <label>Order-sheet background for selected nation<input id="sheetUpload" type="file" accept="image/*"></label>
+    <label>Full board map image<input id="mapUpload" type="file" accept="image/*"></label>
+    <div class="buttonStack">
+      <button id="lockBtn" class="primary">Lock my orders</button>
+      <button id="unlockBtn" class="danger ghost">Unlock my orders</button>
+      <button id="revealBtn">Reveal my orders</button>
+      <button id="hideBtn" class="ghost">Hide my orders</button>
+    </div>
+    <hr>
+    <h2>Linked players</h2>
+    <p class="small">No external server is included. For personal table use, export each player’s locked file and import it here for the shared reveal/check screen.</p>
+    <label class="fileLabel full">Import another player<input id="importPlayer" type="file" accept="application/json"></label>
+    <button id="exportPlayerBtn">Export my player file</button>
+    <div id="playerList" class="playerList"></div>
+    <hr>
+    <h2>Map tools</h2>
+    <button id="addTerritoryBtn">Add territory point</button>
+    <button id="addAdjacencyBtn">Add adjacency</button>
+    <button id="addPinBtn">Add note pin</button>
+    <button id="clearMapDataBtn" class="ghost">Clear map overlays</button>
+    <input id="searchBox" placeholder="Search territories / pins">
+  </aside>
+
+  <section class="workspace">
+    <nav class="tabs noPrint">
+      <button class="tab active" data-tab="orders">Orders</button>
+      <button class="tab" data-tab="map">Full reference map</button>
+      <button class="tab" data-tab="reveal">Reveal & legality check</button>
+      <button class="tab" data-tab="assets">Assets / nations</button>
+    </nav>
+
+    <section id="orders" class="tabPanel active">
+      <div class="sheetWrap">
+        <img id="sheetBg" class="sheetBg" alt="Uploaded nation sheet background">
+        <div class="sheetOverlay">
+          <div class="sheetHeader">
+            <div><h2 id="sheetTitle">Orders & Production</h2><p id="sheetSub">Select nation and write orders in official-style movement / production fields.</p></div>
+            <div id="lockStatus" class="status open">UNLOCKED</div>
+          </div>
+          <div class="metaGrid"><label>Nation<input id="nationMirror" readonly></label><label>Round<input id="roundMirror" readonly></label><label>Player<input id="playerMirror" readonly></label></div>
+          <div class="sectionBand">Movement Orders</div>
+          <table class="opTable"><thead><tr><th>#</th><th>Command</th><th>From</th><th>To</th><th>Official-order text / units / route</th><th>Status</th></tr></thead><tbody id="movementBody"></tbody></table>
+          <button id="addMoveBtn" class="noPrint addLine">Add movement order</button>
+          <div class="sectionBand">Production / Placement Orders</div>
+          <table class="opTable"><thead><tr><th>#</th><th>Build / action</th><th>Placement</th><th>Resource note</th><th>Status</th></tr></thead><tbody id="productionBody"></tbody></table>
+          <button id="addProdBtn" class="noPrint addLine">Add production order</button>
+          <div id="warnings" class="warnings noPrint"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="map" class="tabPanel">
+      <div id="mapViewport" class="mapViewport"><div id="mapStage" class="mapStage"><div id="mapPlaceholder">Upload your full board map image. Territory points, pins and order arrows appear here.</div><img id="mapImg" alt="Full board map"><svg id="orderSvg"></svg><div id="markerLayer"></div></div></div>
+    </section>
+
+    <section id="reveal" class="tabPanel">
+      <div class="revealHeader"><h2>Revealed orders and final order sequence</h2><button id="buildFinalBtn" class="primary">Build final order sequence</button></div>
+      <div id="revealBoard" class="revealBoard"></div>
+      <h3>Final order sequence</h3><div id="finalOrders" class="finalOrders"></div>
+    </section>
+
+    <section id="assets" class="tabPanel">
+      <div class="assetGrid" id="assetGrid"></div>
+      <p class="small">Upload your own photographed/scanned sheets and map for personal use. The app stores them locally in your browser/export file.</p>
+    </section>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
